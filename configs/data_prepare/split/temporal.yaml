@@ -1,0 +1,5 @@
+train: {cutoff_hours: -48}
+val: {cutoff_hours: -24}
+test: {cutoff_hours: 0}
+anchor_window_hours: 6
+target_window_hours: 24

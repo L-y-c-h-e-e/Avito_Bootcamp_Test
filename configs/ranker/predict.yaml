@@ -1,0 +1,24 @@
+processed_dir: data/processed
+raw_dir: data/raw
+
+model_dir: outputs/ranker/model
+candidates_run: outputs/candidates/${eval_split}
+eval_split: test
+output_root: outputs/ranker/${eval_split}
+
+batch_size: 1000
+threads: 2
+memory_limit: 4GB
+top_k: 10
+answer_file: ${output_root}/answer.csv
+answer_extra_file: ${output_root}/answer_extra.csv
+
+metrics:
+  ndcg_k: 10
+  recall_k: 100
+  empty_target_value: 0.0
+  report_positive_requests: true
+
+hydra:
+  run:
+    dir: ${output_root}

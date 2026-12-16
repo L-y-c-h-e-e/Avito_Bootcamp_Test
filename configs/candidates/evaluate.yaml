@@ -1,0 +1,38 @@
+defaults:
+  - generators@generators.popularity: popularity
+  - generators@generators.user_history: user_history
+  - generators@generators.covisitation: covisitation
+  - generators@generators.als: als
+  - generators@generators.history_covisitation: history_covisitation
+  - _self_
+
+processed_dir: data/processed
+cache_dir: data/cache/candidates
+output_root: outputs/candidates/${eval_split}
+eval_split: val
+
+methods:
+  - popularity
+  - user_history
+  - covisitation
+  - history_covisitation
+  - als
+
+top_k: 300
+batch_size: 1000
+threads: 2
+memory_limit: 8GB
+
+fusion:
+  rrf_c: 60
+
+metrics:
+  ndcg_k: 10
+  recall_k: 100
+  empty_target_value: 0.0
+  report_positive_requests: true
+
+
+hydra:
+  run:
+    dir: ${output_root}

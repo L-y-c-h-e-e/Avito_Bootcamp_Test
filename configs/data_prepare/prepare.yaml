@@ -1,0 +1,9 @@
+defaults:
+  - dataset: avito
+  - split: temporal
+  - _self_
+
+stage: build_full
+output_root: data/processed
+force: false
+

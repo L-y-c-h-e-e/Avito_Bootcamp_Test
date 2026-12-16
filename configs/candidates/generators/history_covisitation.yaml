@@ -1,0 +1,9 @@
+history_hours: ${generators.covisitation.history_hours}
+view_seeds: 3
+favorite_seeds: 2
+
+item_neighbors: 100
+rrf_c: ${fusion.rrf_c}
+
+top_k: ${top_k}
+fusion_weight: 1.15

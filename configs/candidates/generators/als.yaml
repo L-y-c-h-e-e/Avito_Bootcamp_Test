@@ -1,0 +1,21 @@
+processed_dir: ${processed_dir}
+cache_dir: ${cache_dir}/als
+eval_split: ${eval_split}
+
+history_hours: 168
+event_weights:
+  view: 1.0
+  favorite: 5.0
+  first_text_message: 10.0
+
+factors: 64
+iterations: 10
+regularization: 0.1
+alpha: 20.0
+threads: 2
+seed: 42
+
+item_neighbors: 500
+search_batch_size: 64
+top_k: ${top_k}
+fusion_weight: 1.2

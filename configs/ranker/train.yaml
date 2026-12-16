@@ -1,0 +1,98 @@
+processed_dir: data/processed
+train_run: outputs/candidates/train
+val_run: outputs/candidates/val
+features_dir: data/ranker
+output_root: outputs/ranker/model
+
+methods:
+  - popularity
+  - user_history
+  - covisitation
+  - history_covisitation
+  - als
+
+threads: 2
+memory_limit: 4GB
+
+features:
+  user_item_history_hours: 672
+  rate_prior_views: 20.0
+  covisitation_cache_dir: data/cache/ranker/covisitation
+  als:
+    history_hours: 336
+    view_seeds: 3
+    favorite_seeds: 2
+    favorite_weight: 2.0
+    half_life_hours: 24
+    score_batch_size: 20000
+  dtype: float32
+  missing_score: 0.0
+  missing_rank: 1000
+  missing_age_hours: -1.0
+
+  columns:
+    - popularity_rank
+    - user_history_score
+    - user_history_rank
+    - covisitation_rank
+    - history_covisitation_score
+    - history_covisitation_rank
+    - als_rank
+    - rrf_score
+    - rrf_rank
+    - n_sources
+    - user_item_views
+    - user_item_age_hours
+    - item_views_24h
+    - item_views_168h
+    - item_favorites_24h
+    - same_location
+    - ui_views_24h
+    - ui_views_72h
+    - ui_last_view_age
+    - ui_first_view_age
+    - ui_interaction_span
+    - user_messages_168h
+    - user_category_messages_168h
+    - user_seen_candidate_ratio
+    - item_favorites_6h
+    - item_unique_users_24h
+    - item_message_rate_24h
+    - item_message_rate_168h
+    - item_favorite_rate
+    - item_first_seen_age
+    - item_last_seen_age
+    - item_popularity_trend
+    - anchor_covis_count
+    - anchor_covis_cosine
+    - anchor_als_cosine
+    - user_als_dot
+    - history_als_max
+    - history_als_mean
+    - microcat_id
+    - ui_last_event_type
+  categorical_columns: [microcat_id, ui_last_event_type]
+
+model:
+  loss_function: "YetiRank:mode=NDCG;top=10;dcg_denominator=LogPosition"
+  eval_metric: NDCG:top=10
+  iterations: 1000
+  depth: 6
+  learning_rate: 0.1
+  l2_leaf_reg: 3.0
+  random_seed: 42
+  task_type: CPU
+  thread_count: 4
+  verbose: 200
+  allow_writing_files: false
+  use_best_model: false
+
+metrics:
+  ndcg_k: 10
+  recall_k: 100
+  empty_target_value: 0.0
+  report_positive_requests: true
+
+hydra:
+  run:
+    dir: ${output_root}

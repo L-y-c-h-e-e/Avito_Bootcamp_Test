@@ -1,0 +1,10 @@
+history_hours: 24
+
+event_weights:
+  view: 1.0
+  favorite: 5.0
+  first_text_message: 10.0
+
+candidate_pool_size: 500
+top_k: ${top_k}
+fusion_weight: 1.0

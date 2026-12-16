@@ -1,0 +1,9 @@
+history_hours: 672
+event_types:
+  - view
+  - favorite
+
+favorite_bonus: 1.0
+
+top_k: ${top_k}
+fusion_weight: 0.9

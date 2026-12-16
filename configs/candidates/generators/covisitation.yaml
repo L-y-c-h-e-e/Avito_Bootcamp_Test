@@ -1,0 +1,14 @@
+history_hours: 336
+event_types:
+  - view
+  - favorite
+
+max_group_items: 50
+event_neighbors: 10
+max_pair_gap_hours: 24
+
+symmetric: true
+item_neighbors: 500
+
+top_k: ${top_k}
+fusion_weight: 0.8
