@@ -6,7 +6,7 @@ __pycache__/
 .pytest_cache/
 *.pyc
 *.egg-info/
-data/
+/data/
 .tmp/
 outputs/
 mlflow.db
